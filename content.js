@@ -400,7 +400,11 @@
         const blob = new Blob(STATE.chunks, { type: mimeType });
         const url = URL.createObjectURL(blob);
         const filename = `${STATE.prefix}_${String(STATE.clipCount).padStart(4,'0')}_${Date.now()}.webm`;
-        chrome.runtime.sendMessage({ action: 'download', url, filename });
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = filename;
+        a.click();
+        setTimeout(() => URL.revokeObjectURL(url), 10000);
         STATE.clipCount++;
         $('#sh-clip-count').textContent = STATE.clipCount;
         $('#sh-record').classList.remove('sh-recording');
@@ -500,7 +504,11 @@
         const blob = new Blob(chunks, { type: mimeType });
         const url = URL.createObjectURL(blob);
         const filename = `${STATE.prefix}_${String(STATE.clipCount).padStart(4,'0')}_${Date.now()}.webm`;
-        chrome.runtime.sendMessage({ action: 'download', url, filename });
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = filename;
+        a.click();
+        setTimeout(() => URL.revokeObjectURL(url), 10000);
         STATE.clipCount++;
         if ($('#sh-clip-count')) $('#sh-clip-count').textContent = STATE.clipCount;
         STATE.isRecording = false;

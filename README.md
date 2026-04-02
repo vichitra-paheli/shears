@@ -6,6 +6,12 @@ Zero dependencies. No build step. Just load it and clip.
 
 ![Chrome](https://img.shields.io/badge/Chrome-MV3-blue) ![License](https://img.shields.io/badge/license-MIT-green)
 
+## Screenshots
+
+| Scan for Videos | Video Detected | Clipping Overlay | Batch Mode |
+|:---:|:---:|:---:|:---:|
+| ![Popup](screenshots/1.png) | ![Detected](screenshots/2.png) | ![Overlay](screenshots/3.png) | ![Batch](screenshots/4.png) |
+
 ## Features
 
 - **Scan any page** for `<video>` elements (including Shadow DOM)
