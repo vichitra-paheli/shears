@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      width: 320px;
+      background: #0a0a0e;
+      color: #e0e0e0;
+      font-family: 'SF Mono', 'Fira Code', 'JetBrains Mono', monospace;
+      font-size: 12px;
+      padding: 16px;
+    }
+
+    .header {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 14px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .logo-icon { color: #f0abfc; }
+
+    .title {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      color: #f0abfc;
+    }
+
+    .subtitle {
+      font-size: 10px;
+      color: #555;
+      margin-top: 2px;
+    }
+
+    .scan-btn {
+      width: 100%;
+      padding: 10px;
+      background: rgba(240, 171, 252, 0.08);
+      border: 1px solid rgba(240, 171, 252, 0.2);
+      color: #f0abfc;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+      margin-bottom: 12px;
+    }
+    .scan-btn:hover { background: rgba(240, 171, 252, 0.15); }
+
+    .results {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .no-videos {
+      text-align: center;
+      color: #555;
+      padding: 20px 0;
+      font-size: 11px;
+    }
+    .no-videos svg {
+      display: block;
+      margin: 0 auto 8px;
+      opacity: 0.3;
+    }
+
+    .video-card {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 8px;
+      padding: 10px 12px;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .video-card:hover {
+      background: rgba(240, 171, 252, 0.05);
+      border-color: rgba(240, 171, 252, 0.15);
+    }
+
+    .video-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 4px;
+    }
+
+    .video-index {
+      color: #f0abfc;
+      font-weight: 700;
+      font-size: 10px;
+    }
+
+    .video-status {
+      font-size: 9px;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-weight: 600;
+    }
+    .video-status.playing {
+      background: rgba(240, 171, 252, 0.15);
+      color: #f0abfc;
+    }
+    .video-status.paused {
+      background: rgba(255, 255, 255, 0.06);
+      color: #888;
+    }
+
+    .video-meta {
+      display: flex;
+      gap: 12px;
+      color: #666;
+      font-size: 10px;
+    }
+
+    .video-src {
+      color: #555;
+      font-size: 9px;
+      margin-top: 4px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      max-width: 280px;
+    }
+
+    .tip {
+      margin-top: 14px;
+      padding-top: 10px;
+      border-top: 1px solid rgba(255, 255, 255, 0.04);
+      color: #444;
+      font-size: 9px;
+      line-height: 1.5;
+    }
+    .tip kbd {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 3px;
+      padding: 1px 4px;
+      font-family: inherit;
+      font-size: 9px;
+      color: #888;
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <svg class="logo-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <path d="M6 9l3-3 3 3"/>
+      <path d="M18 9l-3-3-3 3"/>
+      <path d="M9 6v8a3 3 0 0 0 6 0V6"/>
+      <line x1="6" y1="21" x2="18" y2="21" stroke-dasharray="2 2"/>
+    </svg>
+    <div>
+      <div class="title">SHEARS</div>
+      <div class="subtitle">Video clipper</div>
+    </div>
+  </div>
+
+  <button class="scan-btn" id="scan">Scan for Videos</button>
+
+  <div class="results" id="results">
+    <div class="no-videos" id="empty">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+        <rect x="2" y="4" width="20" height="16" rx="2"/>
+        <path d="M10 9l5 3-5 3z"/>
+      </svg>
+      Click scan to find videos on this page
+    </div>
+  </div>
+
+  <div class="tip">
+    <strong style="color: #666;">Shortcuts:</strong>
+    <kbd>I</kbd> / <kbd>O</kbd> set in/out &bull;
+    <kbd>Space</kbd> play &bull;
+    <kbd>&larr;&rarr;</kbd> frame step &bull;
+    <kbd>Q</kbd> queue &bull;
+    <kbd>R</kbd> record<br/>
+    You can also type times directly into the IN, OUT, and Seek fields.
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
