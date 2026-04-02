@@ -17,7 +17,19 @@ Zero dependencies. No build step. Just load it and clip.
 
 ## Install
 
-1. Download or clone this repository
+### From Release (recommended)
+
+1. Go to the [latest release](https://github.com/vichitra-paheli/shears/releases/latest)
+2. Download `shears-v*.zip`
+3. Extract the zip to a folder on your machine
+4. Open `chrome://extensions/` in Chrome
+5. Enable **Developer mode** (top-right toggle)
+6. Click **Load unpacked** and select the extracted folder
+7. The Shears icon appears in your toolbar
+
+### From Source
+
+1. Clone the repository: `git clone https://github.com/vichitra-paheli/shears.git`
 2. Open `chrome://extensions/` in Chrome
 3. Enable **Developer mode** (top-right toggle)
 4. Click **Load unpacked** and select the `shears` folder

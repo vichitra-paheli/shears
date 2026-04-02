@@ -18,5 +18,8 @@ Desktop.ini
 # Node (not currently used, but just in case)
 node_modules/
 
+# Build output
+dist/
+
 # Claude Code
 .claude/
